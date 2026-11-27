@@ -1,0 +1,146 @@
+<?php
+session_start();
+
+if (!isset($_SESSION['user_id'])) {
+    header('Location: login.php');
+    exit;
+}
+
+if (empty($_SESSION['cart_csrf'])) {
+    $_SESSION['cart_csrf'] = bin2hex(random_bytes(32));
+}
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC-Garage | Cart Page</title>
+    <link rel="stylesheet" href="stylesheet.css">
+    <script src="auth-guard.js" defer></script>
+    <script src="cart-manager.js" defer></script>
+    <script src="cart.js" defer></script>
+
+
+<meta
+    name="cart-csrf-token"
+    content="<?= htmlspecialchars(
+        $_SESSION['cart_csrf'],
+        ENT_QUOTES,
+        'UTF-8'
+    ) ?>"
+>
+
+
+</head>
+<body>
+
+    <header class="site-header">
+        <a href="home.php" class="brand" aria-label="PC-Garage home">
+            <span class="brand-mark">&#9670;</span>
+            <span class="brand-name">PC-GARAGE</span>
+            <small>SINCE 2020</small>
+        </a>
+        <nav class="main-nav" aria-label="Primary navigation">
+            <details class="menu-dropdown">
+                <summary class="menu-toggle">Menu</summary>
+                <div class="menu-links">
+                    <a href="home.php">Home</a>
+                    <a href="category.php">CONTINUE SHOPPING</a>
+                    <a href="shop-filtered.php">Filtered Shop</a>
+                    <a href="custom.php">Custom Build</a>
+                    <a href="about.php">About Us</a>
+                    <a href="buy-sell.php">Buy and Sell</a>
+                    <a href="cart.php" class="active">Cart</a>
+                    <a href="profile.php">Profile</a>
+                </div>
+            </details>
+        </nav>
+    </header>
+
+    <main style="max-width: 900px; margin: 30px auto;">
+        <h1 style="font-family: monospace; font-size: 32px; margin-bottom: 20px;">Shopping Cart</h1>
+
+
+<!-- Cart Items Container -->
+<div
+    id="cart-items-list"
+    style="
+        border: 2px solid #00a8ff;
+        border-radius: 4px;
+        padding: 15px;
+        margin-bottom: 25px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    "
+>
+    <p style="text-align: center; padding: 20px;">
+        Loading your shopping cart...
+    </p>
+</div>
+
+
+        <!-- Order Summary -->
+        <div style="border: 1px solid #666; border-radius: 4px; padding: 20px; font-family: monospace;">
+            <h2 style="font-size: 20px; letter-spacing: 1px; margin-bottom: 20px;">ORDER SUMMARY</h2>
+
+            <div id="summary-items" style="margin-bottom: 15px; display: flex; flex-direction: column; gap: 8px;"></div>
+
+            <div style="display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 12px; font-weight: bold;">
+                <span>SUBTOTAL</span>
+                <span id="subtotal">₱0.00</span>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 12px; font-weight: bold;">
+                <span>DISCOUNT VOUCHER</span>
+                <span id="discount">₱0.00</span>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 12px; font-weight: bold;">
+                <span>SHIPPING</span>
+                <span id="shipping">₱0.00</span>
+            </div>
+
+            <hr style="border: none; border-top: 2px solid #000; margin: 15px 0;">
+
+            <div style="display: flex; justify-content: space-between; margin-bottom: 25px; font-size: 14px; font-weight: bold;">
+                <span>TOTAL</span>
+                <span id="total">₱0.00</span>
+            </div>
+
+            <div style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
+                <a href="checkout.php" style="display: block; width: 100%; max-width: 400px; text-align: center; background: #000; color: #fff; text-decoration: none; padding: 10px; font-size: 12px; font-weight: bold; border-radius: 2px; ">PROCEED TO CHECKOUT</a>
+                <a href="product.php" style="display: block; width: 100%; max-width: 400px; text-align: center; background: #fff; color: #000; border: 1px solid #666; text-decoration: none; padding: 10px; font-size: 12px; font-weight: bold; border-radius: 2px;">CONTINUE SHOPPING</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div>
+            <h2>PCGarage</h2>
+            <p>Premium custom gaming rigs and PC components built for enthusiasts.</p>
+        </div>
+        <div>
+            <h3>Shop</h3>
+            <a href="custom.php">Custom Gaming PCs</a>
+            <a href="product.php">Pre-Built Workstations</a>
+            <a href="shop-filtered.php">PC Components</a>
+        </div>
+        <div>
+            <h3>Support</h3>
+            <a href="about.php">Help Center & FAQs</a>
+            <a href="login.php">Track Your Order</a>
+            <a href="about.php">Shipping & Returns</a>
+        </div>
+        <div>
+            <h3>Company</h3>
+            <a href="about.php">About PCGarage</a>
+            <a href="about.php">Careers</a>
+            <a href="about.php">Contact Us</a>
+        </div>
+    </footer>
+    <div class="legal">&copy; 2026 PCGarage. All rights reserved. | Privacy Policy | Terms of Service | Cookie Preferences</div>
+</body>
+</html>
